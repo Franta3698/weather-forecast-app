@@ -9,6 +9,7 @@ import {
   IonButton,
   IonSpinner,
   IonAccordion,
+<<<<<<< HEAD
   IonAccordionGroup, IonList } from '@ionic/angular';
 
 import { WeatherService } from '../services/weather';
@@ -19,13 +20,29 @@ import {
   WeatherData
 } from '../components/weather-detail/weather-detail.component';
 
+=======
+  IonAccordionGroup,  } from '@ionic/angular'; // IonList pokud bude potřeba
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
 import {
   firstValueFrom,
   retry,
   interval,
+<<<<<<< HEAD
   Subscription
 } from 'rxjs';
 
+=======
+  type Subscription
+} from 'rxjs';
+
+import {
+  WeatherDetailComponent,
+  type WeatherData
+} from '../components/weather-detail/weather-detail.component';
+import { CityService } from '../services/city';
+import { WeatherService } from '../services/weather';
+
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
 const REFRESH_INTERVAL = 10 * 60 * 1000;
 
 interface FavoriteCity {

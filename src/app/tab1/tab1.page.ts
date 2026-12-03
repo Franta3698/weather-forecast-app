@@ -126,9 +126,19 @@ export class Tab1Page {
       return;
     }
 
+<<<<<<< HEAD
     await this.cityService.addCity(city);
 
     console.log('Uloženo:', city);
+=======
+    try {
+      await this.cityService.addCity(city);
+      console.log('Uloženo:', city);
+    } catch (error) {
+      console.error('Město se nepodařilo uložit:', error);
+      alert('Město se nepodařilo uložit. Zkontrolujte připojení a pravidla Firestore.');
+    }
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
   }
 
   loadWeatherByCurrentLocation(): void {
