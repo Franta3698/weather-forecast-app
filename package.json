@@ -36,6 +36,10 @@
     "@ionic/angular": "^9.0.0",
     "chart.js": "^4.6.2",
     "chartjs-plugin-datalabels": "^2.2.0",
+<<<<<<< HEAD
+=======
+    "firebase": "^13.4.0",
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
     "ionicons": "^8.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

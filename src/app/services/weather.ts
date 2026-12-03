@@ -1,7 +1,11 @@
 
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+<<<<<<< HEAD
 import { Observable, switchMap, throwError } from 'rxjs';
+=======
+import { type Observable, switchMap, throwError } from 'rxjs';
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
 
 export interface GeocodingResponse {
   results?: {
@@ -19,7 +23,11 @@ export interface WeatherResponse {
     weather_code: number;
     wind_speed_10m: number;
   };
+<<<<<<< HEAD
  hourly: {
+=======
+  hourly: {
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
     time: string[];
     temperature_2m: number[];
     apparent_temperature: number[];
@@ -39,6 +47,13 @@ export interface WeatherResponse {
   providedIn: 'root'
 })
 export class WeatherService {
+<<<<<<< HEAD
+=======
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  initialize() {
+    throw new Error('Method not implemented.');
+  }
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
 
   private http = inject(HttpClient);
 

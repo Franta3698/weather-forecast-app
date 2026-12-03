@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title> Info </ion-title>
@@ -12,4 +13,39 @@
   </ion-header>
 
   <app-explore-container name="Tab 3 page"></app-explore-container>
+=======
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Informace</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="info-page">
+    <section>
+      <h2>Účet</h2>
+
+      @if (auth.user(); as user) {
+        <p class="account-email">{{ user.email || user.displayName || user.uid }}</p>
+      }
+
+      @if (logoutError()) {
+        <p class="error-message" role="alert">{{ logoutError() }}</p>
+      }
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        [disabled]="signingOut()"
+        (click)="logout()">
+        Odhlásit se
+      </ion-button>
+    </section>
+
+    <section class="authors">
+      <h2>Autoři</h2>
+      <p>František Hradil, Radek Čechman</p>
+    </section>
+  </div>
+>>>>>>> f991c2f (Přidání Firebase přihlášení)
 </ion-content>

@@ -1,0 +1,30 @@
+.info-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.account-email {
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+
+.error-message {
+  color: var(--ion-color-danger);
+}
+
+.authors {
+  margin-top: auto;
+  padding-top: 32px;
+  color: var(--ion-color-medium);
+}
+
+.authors p {
+  margin: 0;
+}
