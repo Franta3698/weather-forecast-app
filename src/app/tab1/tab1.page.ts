@@ -1,4 +1,6 @@
+import { AsyncPipe } from '@angular/common';
 import { Component, inject, ChangeDetectorRef } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
@@ -8,18 +10,15 @@ import {
   IonItem,
   IonButton,
   IonInput, IonIcon } from '@ionic/angular';
+import { addIcons } from 'ionicons';  
+import { searchOutline, locateOutline } from 'ionicons/icons';
+import { firstValueFrom, interval,  type Subscription, switchMap, tap } from 'rxjs';
 
+import { CityComponent } from '../components/city/city.component';
+import { WeatherDetailComponent } from '../components/weather-detail/weather-detail.component';
+import { CityService } from '../services/city';  
 import { GeocodingService } from '../services/geocoding';
 import { WeatherService } from '../services/weather';
-import { CityService } from '../services/city';
-import { CityComponent } from '../components/city/city.component';
-import { TemperatureChartComponent } from '../components/temperature-chart/temperature-chart.component';
-import { addIcons } from 'ionicons';
-import { searchOutline, locateOutline } from 'ionicons/icons';
-import { firstValueFrom, interval, Subscription } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
-import { WeatherDetailComponent } from '../components/weather-detail/weather-detail.component';
 
 const REFRESH_INTERVAL = 10 * 60 * 1000;
 
@@ -112,12 +111,18 @@ export class Tab1Page {
 
     if (!city) return;
 
-    this.selectedCity = city;
-
     this.currentLatitude = undefined;
     this.currentLongitude = undefined;
 
-    this.weather$ = this.weatherService.getForecastByCity(city);
+    this.weather$ = this.weatherService.getCityByName(city).pipe(
+      tap((resolvedCity) => {
+        this.selectedCity = resolvedCity.name;
+      }),
+      switchMap((resolvedCity) => this.weatherService.getForecast(
+        resolvedCity.latitude,
+        resolvedCity.longitude
+      ))
+    );
   }
 
   async addFavoriteCity(city: string): Promise<void> {
@@ -126,11 +131,6 @@ export class Tab1Page {
       return;
     }
 
-<<<<<<< HEAD
-    await this.cityService.addCity(city);
-
-    console.log('Uloženo:', city);
-=======
     try {
       await this.cityService.addCity(city);
       console.log('Uloženo:', city);
@@ -138,7 +138,6 @@ export class Tab1Page {
       console.error('Město se nepodařilo uložit:', error);
       alert('Město se nepodařilo uložit. Zkontrolujte připojení a pravidla Firestore.');
     }
->>>>>>> f991c2f (Přidání Firebase přihlášení)
   }
 
   loadWeatherByCurrentLocation(): void {

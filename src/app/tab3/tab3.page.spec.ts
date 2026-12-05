@@ -1,14 +1,8 @@
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
-<<<<<<< HEAD
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Tab3Page } from './tab3.page';
-import { describe, beforeEach, it, expect } from 'vitest';
-=======
-import { describe, beforeEach, it, expect } from 'vitest';
-
-import { Tab3Page } from './tab3.page';
->>>>>>> f991c2f (Přidání Firebase přihlášení)
 
 describe('Tab3Page', () => {
   let component: Tab3Page;
