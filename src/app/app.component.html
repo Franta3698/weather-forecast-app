@@ -1,14 +1,11 @@
 <ion-app>
-<<<<<<< HEAD
-  <ion-router-outlet></ion-router-outlet>
-=======
   @if (!auth.ready()) {
     <ion-content class="ion-padding">
       <ion-spinner aria-hidden="true"></ion-spinner>
       <p role="status">Ověřuji přihlášení…</p>
     </ion-content>
   } @else if (auth.user()) {
-  <ion-router-outlet></ion-router-outlet>
+    <ion-router-outlet></ion-router-outlet>
   } @else {
     <ion-header>
       <ion-toolbar>
@@ -17,27 +14,8 @@
     </ion-header>
     <ion-content class="ion-padding">
       <form #form="ngForm" (ngSubmit)="submit(form)">
-        <ion-input
-          label="E-mail"
-          labelPlacement="stacked"
-          type="email"
-          autocomplete="email"
-          name="email"
-          [(ngModel)]="email"
-          [disabled]="busy()"
-          required
-          email
-        ></ion-input>
-        <ion-input
-          label="Heslo"
-          labelPlacement="stacked"
-          type="password"
-          [autocomplete]="registering ? 'new-password' : 'current-password'"
-          name="password"
-          [(ngModel)]="password"
-          [disabled]="busy()"
-          required
-        ></ion-input>
+        <ion-input label="E-mail" labelPlacement="stacked" type="email" autocomplete="email" name="email" [(ngModel)]="email" [disabled]="busy()" required email></ion-input>
+        <ion-input label="Heslo" labelPlacement="stacked" type="password" [autocomplete]="registering ? 'new-password' : 'current-password'" name="password" [(ngModel)]="password" [disabled]="busy()" required></ion-input>
         @if (errorMessage()) {
           <p role="alert">{{ errorMessage() }}</p>
         }
@@ -50,5 +28,4 @@
       </form>
     </ion-content>
   }
->>>>>>> f991c2f (Přidání Firebase přihlášení)
 </ion-app>

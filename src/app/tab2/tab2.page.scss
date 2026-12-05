@@ -1,19 +1,11 @@
 ion-accordion {
   margin-bottom: 12px;
+  border: 1px solid var(--ion-color-step-150, #80808040);
   border-radius: 12px;
   overflow: hidden;
-
-  border: 1px solid var(--ion-color-step-150, #80808040);
 }
 
 ion-accordion ion-item {
   --padding-start: 16px;
   --min-height: 75px;
-<<<<<<< HEAD
-=======
-}
-
-.state-message {
-  overflow-wrap: anywhere;
->>>>>>> f991c2f (Přidání Firebase přihlášení)
 }
