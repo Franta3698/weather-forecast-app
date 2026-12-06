@@ -74,3 +74,13 @@ Thumbs.db
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+
+# Android build output
+/android/app/build/
+/android/build/
+/android/.gradle/
+
+# Android installation files
+*.apk
+*.aab
