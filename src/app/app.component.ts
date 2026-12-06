@@ -53,8 +53,8 @@ export class AppComponent {
       case 'auth/user-not-found':
       case 'auth/wrong-password': return 'Zkontrolujte e-mail a heslo.';
       case 'auth/email-already-in-use': return 'Účet se nepodařilo vytvořit. Pokud ho už máte, přihlaste se.';
-      case 'auth/weak-password':
-      case 'auth/password-does-not-meet-requirements': return 'Zvolte heslo podle požadavků projektu.';
+      case 'auth/weak-password': return 'Heslo musí obsahovat alespoň 6 znaků.';
+      case 'auth/password-does-not-meet-requirements': return 'Heslo nesplňuje bezpečnostní požadavky.';
       case 'auth/network-request-failed': return 'Zkontrolujte připojení k internetu a zkuste to znovu.';
       default: return 'Akci se nepodařilo dokončit.';
     }
